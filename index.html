@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RestartFee Lab</title>
+    <meta
+      name="description"
+      content="Turn paused projects into paid restart fees with timeline resets, re-entry conditions, and a client-ready note."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Bitter:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="panel hero-main">
+          <p class="eyebrow">Paid project reactivation</p>
+          <h1>RestartFee Lab</h1>
+          <p class="lede">
+            Turn stalled work back into a paid restart instead of quietly
+            reabsorbing context loss, timeline resets, and asset drift for free.
+          </p>
+        </section>
+
+        <aside class="panel wallet-panel">
+          <p class="eyebrow">Wallet for approved restarts</p>
+          <p class="wallet">0xB3e9568A9cbB624403743340358c85CCce130893</p>
+          <p class="wallet-note">
+            Place this wallet in the restart invoice or reactivation note once
+            the client approves the resumed project.
+          </p>
+        </aside>
+      </header>
+
+      <main class="workspace">
+        <section class="panel input-panel">
+          <div class="section-head">
+            <p class="eyebrow">Restart setup</p>
+            <h2>Price the restart fee</h2>
+          </div>
+
+          <form id="restart-form">
+            <label>
+              <span>Client or project</span>
+              <input id="clientName" type="text" maxlength="80" placeholder="Brookline Wellness" />
+            </label>
+
+            <label>
+              <span>What stalled or needs re-entry work</span>
+              <textarea
+                id="stalledScope"
+                rows="4"
+                maxlength="320"
+                placeholder="Client paused for six weeks, assets changed, internal approver shifted, and delivery timing now needs a full reset."
+              ></textarea>
+            </label>
+
+            <div class="grid two-up">
+              <label>
+                <span>Re-entry hours to reserve</span>
+                <input id="hours" type="number" min="1" step="1" value="7" />
+              </label>
+
+              <label>
+                <span>Current contract value (USD)</span>
+                <input id="projectValue" type="number" min="0" step="100" value="4800" />
+              </label>
+            </div>
+
+            <div class="grid three-up">
+              <label>
+                <span>Pause length</span>
+                <select id="pauseLength">
+                  <option value="1">Under 2 weeks</option>
+                  <option value="1.14">2-6 weeks</option>
+                  <option value="1.28">Over 6 weeks</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Context drift</span>
+                <select id="contextDrift">
+                  <option value="1">Low drift</option>
+                  <option value="1.12">Moderate drift</option>
+                  <option value="1.24">Heavy drift / changed inputs</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Urgency</span>
+                <select id="urgency">
+                  <option value="1">Normal restart</option>
+                  <option value="1.15">This week</option>
+                  <option value="1.3">Immediate restart</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="option-box">
+              <legend>Restart protectors</legend>
+              <label class="check">
+                <input id="includeAudit" type="checkbox" checked />
+                <span>Include one fresh scope and asset audit</span>
+              </label>
+              <label class="check">
+                <input id="includeKickoff" type="checkbox" checked />
+                <span>Include one restart kickoff call</span>
+              </label>
+              <label class="check">
+                <input id="includeTimelineReset" type="checkbox" />
+                <span>Include a formal schedule reset and new milestone map</span>
+              </label>
+            </fieldset>
+
+            <button class="primary-button" type="submit">Build restart offer</button>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="section-head">
+            <p class="eyebrow">Commercial output</p>
+            <h2>Fee, restart gate, and client note</h2>
+          </div>
+
+          <div class="stats">
+            <article class="stat-card">
+              <p class="stat-label">Restart fee</p>
+              <p class="stat-value" id="feeValue">$0</p>
+              <p class="stat-note" id="feeNote">Built from re-entry time, dormancy, drift, and urgency.</p>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-label">Restart gate</p>
+              <p class="stat-value" id="gateValue">Payment + fresh inputs</p>
+              <p class="stat-note" id="gateNote">Do not restart on stale assumptions or unpaid timeline loss.</p>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-label">Timeline posture</p>
+              <p class="stat-value" id="timelineValue">New delivery map</p>
+              <p class="stat-note" id="timelineNote">Restarting means recalculating delivery, not resuming the old clock.</p>
+            </article>
+          </div>
+
+          <div class="insight-grid">
+            <article class="list-card">
+              <h3>Included in the restart</h3>
+              <ul id="includeList"></ul>
+            </article>
+
+            <article class="list-card">
+              <h3>Boundary clauses</h3>
+              <ul id="clauseList"></ul>
+            </article>
+          </div>
+
+          <article class="summary-card">
+            <div class="summary-head">
+              <div>
+                <p class="eyebrow">Copy block</p>
+                <h3>Client-ready restart note</h3>
+              </div>
+              <button class="ghost-button" id="copyButton" type="button">Copy note</button>
+            </div>
+            <textarea id="summaryOutput" rows="12" readonly></textarea>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
